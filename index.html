@@ -1,9 +1,108 @@
-       <div class="flat-panel">
-        <div style="font-weight:700; font-size:15px;">🌅 Free Daily Morning Quotes</div>
-        <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Save your phone number to receive daily morning encouragement & 1-tap SMS delivery.</div>
-        <input id="myPhoneInput" type="tel" placeholder="Your Phone Number (e.g. 254712345678)" style="width:100%; background:var(--bg-main); border:1px solid var(--border-subtle); color:var(--text-primary); padding:10px; border-radius:8px; margin-top:8px;" />
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <button class="primary-btn" style="margin:0;" onclick="enableMorningQuotes()">Enable Morning Quotes</button>
-          <button class="primary-btn" style="margin:0; background:var(--bg-input); color:var(--text-primary);" onclick="sendQuoteViaSMS()">📲 Text Quote Now</button>
-        </div>
-      </div>
+     // Built-in Encouraging Quotes & Laugh-Out-Loud Study Jokes
+    const encouragingQuotes = [
+      "🌅 Good morning! Small steps every single day beat cramming the night before. You've got this! 💪",
+      "🌅 Good morning! Every expert was once a beginner who refused to quit. Keep pushing today! 🔥",
+      "🌅 Good morning! Your future self is thanking you for the effort you are putting into your books today. 📚",
+      "🌅 Good morning! Do not stress about knowing everything at once—just master one topic today! ✨",
+      "🌅 Good morning! Difficult roads often lead to the best destinations. Stay focused and believe in yourself! 🚀"
+    ];
+
+    const studyLaughs = [
+      "Haha! 😄 Why was the math book sad? Because it had too many problems! 😂",
+      "Hehe! 😆 Why did the student eat his homework? Because the teacher told him it was a piece of cake! 🤣",
+      "Haha, love that! 😄 What is a frog's favorite year? Leap year! 🐸😂",
+      "Hahahaha! 😆 Why can't you trust atoms? Because they make up everything! ⚛️🤣"
+    ];
+
+    // Update Wellness Quick Chips to include Quotes & Laughter
+    const originalOpenChat = openChat;
+    openChat = function(chatId) {
+      originalOpenChat(chatId);
+      if (chatId === 'wellness') {
+        const quickBar = document.querySelector('.quick-study-bar');
+        quickBar.innerHTML = `
+          <button class="chip" onclick="giveInstantQuote()">✨ Encouraging Quote</button>
+          <button class="chip" onclick="makeMeLaugh()">😂 Make Me Laugh</button>
+          <button class="chip" onclick="sendQuickPrompt('I feel stressed about exams right now. Can you help me calm down?')">😮‍💨 Exam Stress</button>
+          <button class="chip" onclick="sendQuickPrompt('I feel lonely studying by myself today. Keep me company!')">🤝 Feeling Lonely</button>
+          <button class="chip" onclick="sendQuoteViaSMS()">📲 Text Me Quote</button>
+        `;
+      }
+    };
+
+    // Instant Encouraging Quote Anytime
+    function giveInstantQuote() {
+      const quote = encouragingQuotes[Math.floor(Math.random() * encouragingQuotes.length)];
+      state.chats.wellness.messages.push({
+        sender: 'in',
+        text: quote,
+        time: getTime()
+      });
+      saveState();
+      renderMessages();
+    }
+
+    // Instant Laugh + Joke Anytime
+    function makeMeLaugh() {
+      const laugh = studyLaughs[Math.floor(Math.random() * studyLaughs.length)];
+      state.chats.wellness.messages.push({
+        sender: 'in',
+        text: laugh,
+        time: getTime()
+      });
+      saveState();
+      renderMessages();
+
+      // Speak the joke warmly if speech is available
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(laugh.replace(/[\u{1F600}-\u{1F64F}]/gu, ''));
+        utter.pitch = 1.15;
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    // Save User's Phone & Enable Browser Morning Notification
+    function enableMorningQuotes() {
+      const phone = document.getElementById('myPhoneInput').value.replace(/\D/g, '');
+      if (!phone) return alert('Please enter your phone number first!');
+      state.userPhone = phone;
+      saveState();
+
+      if ('Notification' in window) {
+        Notification.requestPermission();
+      }
+      alert('✅ Morning quotes enabled! You will get a fresh quote every morning when you open StudyLoop, or tap "Text Quote Now" to send it straight to your SMS.');
+    }
+
+    // Free 1-Tap Text Message (SMS) Delivery to User's Phone
+    function sendQuoteViaSMS() {
+      const phone = state.userPhone || document.getElementById('myPhoneInput')?.value.replace(/\D/g, '') || '';
+      const quote = encouragingQuotes[Math.floor(Math.random() * encouragingQuotes.length)];
+      const smsBody = encodeURIComponent(`${quote} — StudyLoop`);
+      window.location.href = `sms:${phone}?body=${smsBody}`;
+    }
+
+    // Automatic Daily Morning Quote Drop (Runs once per morning)
+    function checkMorningQuoteDrop() {
+      const today = new Date().toDateString();
+      const hour = new Date().getHours();
+      if (state.lastMorningQuoteDate !== today && hour >= 5) {
+        const quote = encouragingQuotes[new Date().getDate() % encouragingQuotes.length];
+        state.chats.wellness.messages.push({
+          sender: 'in',
+          text: quote,
+          time: getTime()
+        });
+        state.chats.wellness.unread = (state.chats.wellness.unread || 0) + 1;
+        state.lastMorningQuoteDate = today;
+        saveState();
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('StudyLoop Morning Quote 🌅', { body: quote });
+        }
+      }
+    }
+
+    checkMorningQuoteDrop();
