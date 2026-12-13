@@ -1,36 +1,425 @@
-<!doctype html>
+ <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StudyLoop — AI Study Chat, Flashcards & Focus Breaks</title>
-    <meta
-      name="description"
-      content="Free WhatsApp-inspired AI study tutor with strict academic focus, 3D flashcards, quick quizzes, 10-minute timed break games, and WhatsApp study friend challenges."
-    />
-    <meta property="og:title" content="StudyLoop — AI Study Chat, Flashcards & Focus Breaks" />
-    <meta
-      property="og:description"
-      content="Free WhatsApp-inspired AI study tutor with strict academic focus, 3D flashcards, quick quizzes, 10-minute timed break games, and WhatsApp study friend challenges."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1e3a8a" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="StudyLoop" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#eef2f6] text-[#1e293b] dark:bg-[#0f172a] dark:text-slate-100 antialiased selection:bg-[#2563eb]/20">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StudyLoop</title>
+  <style>
+    :root {
+      --bg-main: #0b141a;
+      --bg-surface: #202c33;
+      --bg-input: #2a3942;
+      --border-subtle: #222e35;
+      --bubble-out: #005c4b;
+      --bubble-in: #202c33;
+      --accent-green: #00a884;
+      --accent-bright: #25d366;
+      --pill-active-bg: #103529;
+      --text-primary: #e9edef;
+      --text-secondary: #8696a0;
+      --tick-blue: #53bdeb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle WhatsApp Doodle Wallpaper SVG Data URI */
+    .wa-wallpaper {
+      background-color: var(--bg-main);
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://w3.org fill='%238696a0' fill-opacity='0.05'%3E%3Cpath d='M20 20h12v12H20zM70 15l10 15H60zM30 80a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm55 5h14v10H85zM15 50l8-8 8 8-8 8zM95 45a6 6 0 1 0 0-12 6 6 0 0 0 0 12z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    /* Top Header (56px) */
+    .top-header {
+      height: 56px;
+      min-height: 56px;
+      background-color: var(--bg-main);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    /* Search Pill & Filter Chips */
+    .search-container {
+      padding: 8px 16px 4px;
+      background: var(--bg-main);
+    }
+    .search-pill {
+      background: var(--bg-surface);
+      border-radius: 24px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .search-pill input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 16px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--pill-active-bg);
+      color: var(--accent-bright);
+    }
+
+    /* Scrollable Content Area */
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 80px;
+    }
+
+    /* Chat List Rows (72px) */
+    .chat-row {
+      height: 72px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .chat-row:active {
+      background: var(--bg-surface);
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent-bright);
+      overflow: hidden;
+    }
+    .avatar.ai {
+      background: var(--pill-active-bg);
+      border: 1px solid var(--accent-green);
+    }
+    .chat-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .chat-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-name {
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .chat-bottom-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-preview {
+      font-size: 14px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge-unread {
+      background: var(--accent-green);
+      color: #0b141a;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 80px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--accent-green);
+      color: #0b141a;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* Bottom Navigation Bar (64px) */
+    .bottom-nav {
+      height: 64px;
+      min-height: 64px;
+      background: var(--bg-main);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      z-index: 20;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .nav-pill {
+      width: 60px;
+      height: 30px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-item.active .nav-pill {
+      background: var(--pill-active-bg);
+      color: var(--accent-bright);
+    }
+    .nav-item.active span {
+      font-weight: 700;
+    }
+
+    /* Conversation Screen */
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .avatar-sm {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: var(--pill-active-bg);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .status-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .date-divider {
+      align-self: center;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+
+    /* Exact WhatsApp Speech Bubbles with Tails */
+    .msg-row {
+      display: flex;
+      width: 100%;
+    }
+    .msg-row.out {
+      justify-content: flex-end;
+    }
+    .msg-row.in {
+      justify-content: flex-start;
+    }
+    .bubble {
+      position: relative;
+      max-width: 82%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+    .msg-row.out .bubble {
+      background: var(--bubble-out);
+      border-top-right-radius: 0;
+    }
+    .msg-row.out .bubble::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -8px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid var(--bubble-out);
+      border-right: 8px solid transparent;
+    }
+    .msg-row.in .bubble {
+      background: var(--bubble-in);
+      border-top-left-radius: 0;
+    }
+    .msg-row.in .bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid var(--bubble-in);
+      border-left: 8px solid transparent;
+    }
+
+    .bubble-meta {
+      float: right;
+      margin-left: 10px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .ticks {
+      color: var(--tick-blue);
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+
+    .bubble-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      clear: both;
+    }
+    .mini-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--accent-bright);
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    /* Quick Study Bar above Input */
+    .quick-study-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-main);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
