@@ -38,13 +38,11 @@
       flex-direction: column;
     }
 
-    /* Subtle WhatsApp Doodle Wallpaper SVG Data URI */
     .wa-wallpaper {
       background-color: var(--bg-main);
       background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://w3.org fill='%238696a0' fill-opacity='0.05'%3E%3Cpath d='M20 20h12v12H20zM70 15l10 15H60zM30 80a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm55 5h14v10H85zM15 50l8-8 8 8-8 8zM95 45a6 6 0 1 0 0-12 6 6 0 0 0 0 12z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Screens */
     .screen {
       display: none;
       flex-direction: column;
@@ -52,11 +50,8 @@
       height: 100dvh;
       overflow: hidden;
     }
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
 
-    /* Top Header (56px) */
     .top-header {
       height: 56px;
       min-height: 56px;
@@ -67,16 +62,8 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .header-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+    .header-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
     .icon-btn {
       background: none;
       border: none;
@@ -88,11 +75,7 @@
       padding: 4px;
     }
 
-    /* Search Pill & Filter Chips */
-    .search-container {
-      padding: 8px 16px 4px;
-      background: var(--bg-main);
-    }
+    .search-container { padding: 8px 16px 4px; background: var(--bg-main); }
     .search-pill {
       background: var(--bg-surface);
       border-radius: 24px;
@@ -132,19 +115,10 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip.active {
-      background: var(--pill-active-bg);
-      color: var(--accent-bright);
-    }
+    .chip.active { background: var(--pill-active-bg); color: var(--accent-bright); }
 
-    /* Scrollable Content Area */
-    .tab-content {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 80px;
-    }
+    .tab-content { flex: 1; overflow-y: auto; padding-bottom: 80px; }
 
-    /* Chat List Rows (72px) */
     .chat-row {
       height: 72px;
       padding: 0 16px;
@@ -153,9 +127,7 @@
       gap: 14px;
       cursor: pointer;
     }
-    .chat-row:active {
-      background: var(--bg-surface);
-    }
+    .chat-row:active { background: var(--bg-surface); }
     .avatar {
       width: 48px;
       height: 48px;
@@ -168,49 +140,14 @@
       font-weight: 700;
       font-size: 18px;
       color: var(--accent-bright);
-      overflow: hidden;
     }
-    .avatar.ai {
-      background: var(--pill-active-bg);
-      border: 1px solid var(--accent-green);
-    }
-    .chat-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-    }
-    .chat-top-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .chat-name {
-      font-size: 16px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chat-time {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-    .chat-bottom-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .chat-preview {
-      font-size: 14px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .avatar.ai { background: var(--pill-active-bg); border: 1px solid var(--accent-green); }
+    .chat-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .chat-top-line { display: flex; justify-content: space-between; align-items: center; }
+    .chat-name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-time { font-size: 12px; color: var(--text-secondary); }
+    .chat-bottom-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chat-preview { font-size: 14px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .badge-unread {
       background: var(--accent-green);
       color: #0b141a;
@@ -225,7 +162,6 @@
       padding: 0 6px;
     }
 
-    /* Floating Action Button */
     .fab {
       position: fixed;
       right: 18px;
@@ -243,7 +179,6 @@
       z-index: 10;
     }
 
-    /* Bottom Navigation Bar (64px) */
     .bottom-nav {
       height: 64px;
       min-height: 64px;
@@ -279,21 +214,10 @@
       align-items: center;
       justify-content: center;
     }
-    .nav-item.active .nav-pill {
-      background: var(--pill-active-bg);
-      color: var(--accent-bright);
-    }
-    .nav-item.active span {
-      font-weight: 700;
-    }
+    .nav-item.active .nav-pill { background: var(--pill-active-bg); color: var(--accent-bright); }
+    .nav-item.active span { font-weight: 700; }
 
-    /* Conversation Screen */
-    .chat-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .chat-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .avatar-sm {
       width: 36px;
       height: 36px;
@@ -307,10 +231,7 @@
       font-weight: 700;
       font-size: 14px;
     }
-    .status-text {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .status-text { font-size: 12px; color: var(--text-secondary); }
 
     .messages-area {
       flex: 1;
@@ -332,30 +253,19 @@
       margin: 6px 0;
     }
 
-    /* Exact WhatsApp Speech Bubbles with Tails */
-    .msg-row {
-      display: flex;
-      width: 100%;
-    }
-    .msg-row.out {
-      justify-content: flex-end;
-    }
-    .msg-row.in {
-      justify-content: flex-start;
-    }
+    .msg-row { display: flex; width: 100%; }
+    .msg-row.out { justify-content: flex-end; }
+    .msg-row.in { justify-content: flex-start; }
     .bubble {
       position: relative;
-      max-width: 82%;
+      max-width: 84%;
       padding: 7px 10px;
       border-radius: 8px;
       font-size: 14.5px;
-      line-height: 1.4;
+      line-height: 1.45;
       word-wrap: break-word;
     }
-    .msg-row.out .bubble {
-      background: var(--bubble-out);
-      border-top-right-radius: 0;
-    }
+    .msg-row.out .bubble { background: var(--bubble-out); border-top-right-radius: 0; }
     .msg-row.out .bubble::after {
       content: "";
       position: absolute;
@@ -366,10 +276,7 @@
       border-top: 8px solid var(--bubble-out);
       border-right: 8px solid transparent;
     }
-    .msg-row.in .bubble {
-      background: var(--bubble-in);
-      border-top-left-radius: 0;
-    }
+    .msg-row.in .bubble { background: var(--bubble-in); border-top-left-radius: 0; }
     .msg-row.in .bubble::before {
       content: "";
       position: absolute;
@@ -391,11 +298,7 @@
       align-items: center;
       gap: 3px;
     }
-    .ticks {
-      color: var(--tick-blue);
-      font-weight: 700;
-      letter-spacing: -2px;
-    }
+    .ticks { color: var(--tick-blue); font-weight: 700; letter-spacing: -2px; }
 
     .bubble-actions {
       display: flex;
@@ -414,7 +317,6 @@
       cursor: pointer;
     }
 
-    /* Quick Study Bar above Input */
     .quick-study-bar {
       display: flex;
       gap: 6px;
@@ -423,3 +325,46 @@
       overflow-x: auto;
       scrollbar-width: none;
     }
+    .quick-study-bar::-webkit-scrollbar { display: none; }
+
+    .bottom-input-bar {
+      min-height: 60px;
+      padding: 6px 8px;
+      background: var(--bg-main);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .input-pill {
+      flex: 1;
+      background: var(--bg-surface);
+      border-radius: 24px;
+      min-height: 46px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-pill input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+    .circle-send-btn {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      color: #0b141a;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .section-label {
