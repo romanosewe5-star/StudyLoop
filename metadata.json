@@ -1,0 +1,6 @@
+{
+  "name": "StudyLoop",
+  "description": "Free WhatsApp-inspired AI study tutor with strict academic focus, 3D flashcards, quick quizzes, 10-minute timed break games, and WhatsApp study friend challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
