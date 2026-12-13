@@ -45,7 +45,6 @@
       background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://w3.org fill='%238696a0' fill-opacity='0.05'%3E%3Cpath d='M20 20h12v12H20zM70 15l10 15H60zM30 80a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm55 5h14v10H85zM15 50l8-8 8 8-8 8zM95 45a6 6 0 1 0 0-12 6 6 0 0 0 0 12z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Welcome Screen */
     #welcomeScreen {
       position: fixed;
       inset: 0;
@@ -83,18 +82,12 @@
       height: 10px;
       background: var(--accent-bright);
       border-radius: 4px;
-      transition: height 0.2s ease;
     }
-    .speaking .wave-bar {
-      animation: pulseWave 0.6s infinite alternate;
-    }
+    .speaking .wave-bar { animation: pulseWave 0.6s infinite alternate; }
     .speaking .wave-bar:nth-child(2) { animation-delay: 0.15s; }
     .speaking .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     .speaking .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-    @keyframes pulseWave {
-      from { height: 8px; }
-      to { height: 34px; }
-    }
+    @keyframes pulseWave { from { height: 8px; } to { height: 34px; } }
 
     .screen {
       display: none;
@@ -359,3 +352,6 @@
       gap: 6px;
       margin-top: 8px;
       clear: both;
+    }
+    .mini-pill {
+      background: rgba(255,255,255,0.08);
