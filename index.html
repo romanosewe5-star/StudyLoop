@@ -3,45 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Study Loop</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>StudyLoop</title>
     <style>
-      /* Official WhatsApp Light Theme Colors */
-      :root {
-        --wa-header: #008069;
-        --wa-green: #25D366;
-        --wa-accent: #00A884;
-        --wa-bg: #EFEAE2;
-        --wa-outgoing: #D9FDD3;
-        --wa-incoming: #FFFFFF;
-        --wa-text: #111B21;
-      }
-
-      body {
-        background-color: #EFEAE2 !important;
-        color: #111B21;
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-
-      header, nav, .header, .navbar {
-        background-color: #008069 !important;
-        color: #FFFFFF !important;
-      }
-
-      button {
-        background-color: #25D366 !important;
-        color: #FFFFFF !important;
-        border: none;
-        border-radius: 8px;
-      }
-
-      button:hover {
-        background-color: #00A884 !important;
+      html, body, #root {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        display: block !important;
+        overflow: hidden !important;
       }
     </style>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
